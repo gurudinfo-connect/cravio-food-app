@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cravio — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:#0F0E0C; --ember:#D4521F; --ember2:#B03E0E; --moss:#2D5A3D; --moss2:#1f3f2b;
+      --parch:#EDE4D6; --smoke:#7A756E; --white:#FFFFFF;
+      --card-bg:rgba(255,255,255,.055); --border:rgba(255,255,255,.1);
+    }
+    html,body { font-family:'Inter',sans-serif; background:var(--ink); color:var(--white); }
+    body { padding-bottom: 3rem; }
+
+    .bg-canvas { position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none; }
+    .orb { position:absolute;border-radius:50%;filter:blur(100px);opacity:.13; }
+    .orb-1 { width:600px;height:600px;background:var(--ember);top:-200px;left:-150px;animation:d1 22s ease-in-out infinite alternate; }
+    .orb-2 { width:400px;height:400px;background:var(--moss);bottom:-100px;right:-80px;animation:d2 18s ease-in-out infinite alternate; }
+    @keyframes d1 { from{transform:translate(0,0)} to{transform:translate(70px,50px)} }
+    @keyframes d2 { from{transform:translate(0,0)} to{transform:translate(-60px,-40px)} }
+
+    /* NAV */
+    nav {
+      position:sticky;top:0;z-index:50;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.2rem 2.5rem;
+      background:rgba(15,14,12,.75);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+      animation:navDrop .6s ease both;
+    }
+    @keyframes navDrop { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+    .nav-brand { display:flex;align-items:center;gap:.6rem; }
+    .brand-icon { width:34px;height:34px;background:var(--ember);border-radius:9px;display:grid;place-items:center; }
+    .brand-name { font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700; }
+    .brand-name em { color:var(--ember);font-style:normal; }
+    .nav-greeting { font-size:.82rem;color:var(--smoke); }
+    .nav-greeting strong { color:var(--white); }
+
+    /* HERO STRIP */
+    .hero {
+      padding:4rem 2.5rem 2.5rem;text-align:center;
+      display:flex;flex-direction:column;align-items:center;gap:.8rem;
+      position:relative;z-index:1;
+    }
+    .hero-tag { font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);animation:fadeUp .5s .25s ease both;opacity:0; }
+    .hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.2rem,5vw,3.8rem);font-weight:600;line-height:1.1;
+      animation:fadeUp .6s .35s ease both;opacity:0;
+    }
+    .hero-title span { color:var(--ember); }
+    .hero-quote {
+      font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;
+      color:rgba(237,228,214,.65);max-width:400px;
+      animation:fadeUp .5s .5s ease both;opacity:0;
+    }
+
+    /* SEARCH BAR */
+    .search-wrap { padding:0 2.5rem 2rem;position:relative;z-index:1;display:flex;justify-content:center;animation:fadeUp .5s .6s ease both;opacity:0; }
+    .search-bar {
+      width:100%;max-width:480px;padding:.78rem 1.2rem .78rem 3rem;
+      background:rgba(255,255,255,.07);border:1.5px solid var(--border);border-radius:50px;
+      color:var(--white);font-size:.9rem;font-family:'Inter',sans-serif;outline:none;
+      transition:border-color .2s,background .2s;
+    }
+    .search-bar:focus { border-color:var(--ember);background:rgba(212,82,31,.07); }
+    .search-icon { position:absolute;left:calc(50% - 220px);top:50%;transform:translateY(-50%);color:var(--smoke);pointer-events:none; }
+
+    /* GRID */
+    .restaurants-section { padding:0 2rem;position:relative;z-index:1; }
+    .section-label { font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--smoke);margin-bottom:1.2rem;padding-left:.25rem;animation:fadeUp .5s .7s ease both;opacity:0; }
+
+    .restaurant-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1.25rem;
+    }
+
+    .rest-card {
+      background:var(--card-bg);
+      border:1px solid var(--border);border-radius:20px;overflow:hidden;
+      transition:transform .35s cubic-bezier(.23,1,.32,1),border-color .3s,box-shadow .3s;
+      animation:cardPop .55s ease both;opacity:0;
+    }
+    .rest-card:hover { transform:translateY(-6px);border-color:rgba(212,82,31,.35);box-shadow:0 20px 50px rgba(0,0,0,.4); }
+
+    .rest-card:nth-child(1) { animation-delay:.75s }
+    .rest-card:nth-child(2) { animation-delay:.85s }
+    .rest-card:nth-child(3) { animation-delay:.95s }
+    .rest-card:nth-child(4) { animation-delay:1.05s }
+    .rest-card:nth-child(5) { animation-delay:1.15s }
+    .rest-card:nth-child(6) { animation-delay:1.25s }
+    .rest-card:nth-child(7) { animation-delay:1.35s }
+    .rest-card:nth-child(8) { animation-delay:1.45s }
+    @keyframes cardPop { from{opacity:0;transform:translateY(22px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+
+    .card-img-wrap { height:170px;overflow:hidden;position:relative; }
+    .card-img-wrap img { width:100%;height:100%;object-fit:cover;transition:transform .5s ease; }
+    .rest-card:hover .card-img-wrap img { transform:scale(1.06); }
+    .card-img-overlay {
+      position:absolute;inset:0;
+      background:linear-gradient(to top, rgba(15,14,12,.85) 0%, transparent 55%);
+    }
+    .cuisine-badge {
+      position:absolute;top:.75rem;left:.75rem;
+      font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+      background:rgba(15,14,12,.7);backdrop-filter:blur(8px);
+      border:1px solid rgba(255,255,255,.15);
+      color:var(--white);padding:.3rem .7rem;border-radius:100px;
+    }
+
+    .card-body { padding:1.1rem 1.25rem 1.4rem; }
+    .card-name { font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;margin-bottom:.4rem; }
+    .card-meta { display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem; }
+    .card-cuisine-text { font-size:.78rem;color:var(--smoke); }
+    .card-rating {
+      display:flex;align-items:center;gap:.3rem;
+      font-size:.8rem;font-weight:600;color:#F5C842;
+    }
+
+    .menu-btn {
+      display:block;text-align:center;text-decoration:none;
+      background:var(--moss);color:var(--white);
+      padding:.7rem 1rem;border-radius:10px;font-size:.85rem;font-weight:600;
+      transition:background .2s,box-shadow .2s,transform .15s;
+    }
+    .menu-btn:hover { background:var(--moss2);box-shadow:0 4px 18px rgba(45,90,61,.5); }
+    .menu-btn:active { transform:scale(.97); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:600px) {
+      nav{padding:1rem 1.2rem} .hero{padding:2.5rem 1.2rem 1.5rem} .search-wrap{padding:0 1.2rem 1.5rem} .restaurants-section{padding:0 1rem} .search-icon{left:1.8rem}
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation:none!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+<div class="bg-canvas"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="brand-icon">
+      <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+        <path d="M9 10c0-1.1.9-2 2-2h2v8H9V10z" fill="white"/>
+        <path d="M14 8h2c1.1 0 2 .9 2 2v6h-4V8z" fill="white" opacity=".7"/>
+        <path d="M8 16h16v2a8 8 0 01-16 0v-2z" fill="white"/>
+      </svg>
+    </div>
+    <span class="brand-name">Crav<em>io</em></span>
+  </div>
+  <span class="nav-greeting">Welcome back, <strong>{{ username }}</strong> 👋</span>
+</nav>
+
+<main style="position:relative;z-index:1;">
+  <section class="hero">
+    <p class="hero-tag">What are you craving today?</p>
+    <h1 class="hero-title">Discover <span>great food</span><br>near you</h1>
+    <p class="hero-quote">"Good food is the foundation of genuine happiness." — Auguste Escoffier</p>
+  </section>
+
+  <div class="search-wrap">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input class="search-bar" type="text" placeholder="Search restaurants or cuisines…" oninput="filterCards(this.value)"/>
+  </div>
+
+  <section class="restaurants-section">
+    <p class="section-label">All Restaurants</p>
+    <div class="restaurant-grid" id="grid">
+      {% for r in restaurantList %}
+      <div class="rest-card" data-name="{{ r.name|lower }}" data-cuisine="{{ r.cuisine|lower }}">
+        <div class="card-img-wrap">
+          <img src="{{ r.picture }}" alt="{{ r.name }}">
+          <div class="card-img-overlay"></div>
+          <span class="cuisine-badge">{{ r.cuisine }}</span>
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">{{ r.name }}</h2>
+          <div class="card-meta">
+            <span class="card-cuisine-text">{{ r.cuisine }}</span>
+            <span class="card-rating">⭐ {{ r.rating }}</span>
+          </div>
+          <a href="{% url 'view_menu' r.id username %}" class="menu-btn">View Menu →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+
+<script>
+function filterCards(q){
+  const v=q.toLowerCase();
+  document.querySelectorAll('.rest-card').forEach(c=>{
+    const match=c.dataset.name.includes(v)||c.dataset.cuisine.includes(v);
+    c.style.display=match?'':'none';
+  });
+}
+</script>
+</body>
+</html>

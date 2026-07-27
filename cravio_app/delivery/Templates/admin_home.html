@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cravio — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:   #0F0E0C; --ember: #D4521F; --ember2: #B03E0E;
+      --moss:  #2D5A3D; --sand:  #F7F0E6; --parch:  #EDE4D6;
+      --smoke: #7A756E; --white: #FFFFFF;
+    }
+    html,body { height:100%; font-family:'Inter',sans-serif; background:var(--ink); color:var(--white); }
+
+    .bg-canvas { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.18; }
+    .orb-1 { width:520px;height:520px;background:var(--ember);top:-120px;left:-100px;animation:drift1 18s ease-in-out infinite alternate; }
+    .orb-2 { width:380px;height:380px;background:var(--moss);bottom:-80px;right:-60px;animation:drift2 22s ease-in-out infinite alternate; }
+    .orb-3 { width:260px;height:260px;background:#8B6914;top:40%;left:55%;animation:drift3 14s ease-in-out infinite alternate; }
+    @keyframes drift1 { from{transform:translate(0,0) scale(1)} to{transform:translate(60px,40px) scale(1.12)} }
+    @keyframes drift2 { from{transform:translate(0,0) scale(1)} to{transform:translate(-50px,-30px) scale(1.08)} }
+    @keyframes drift3 { from{transform:translate(0,0) scale(1)} to{transform:translate(30px,-50px) scale(.9)} }
+
+    .page { position:relative;z-index:1;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto; }
+
+    nav {
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.4rem 2.5rem;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(8px);
+      animation:navDrop .7s ease both;
+    }
+    @keyframes navDrop { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    .nav-brand { display:flex;align-items:center;gap:.6rem; }
+    .brand-icon {
+      width:36px;height:36px;background:var(--ember);border-radius:10px;
+      display:grid;place-items:center;
+      animation:iconPop .5s .2s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes iconPop { from{transform:scale(0) rotate(-20deg)} to{transform:scale(1) rotate(0)} }
+    .brand-name { font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;letter-spacing:-.01em; }
+    .brand-name em { color:var(--ember);font-style:normal; }
+    .nav-pill {
+      font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--ember);background:rgba(212,82,31,.14);
+      border:1px solid rgba(212,82,31,.3);padding:.35rem .9rem;border-radius:100px;
+    }
+
+    .hero {
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:5rem 2rem 3rem;gap:1rem;
+    }
+    .hero-eyebrow { font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke);animation:fadeUp .6s .3s ease both;opacity:0; }
+    .hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.8rem,7vw,5rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;
+      animation:fadeUp .7s .4s ease both;opacity:0;
+    }
+    .hero-title .accent { color:var(--ember); }
+    .hero-sub { font-size:.95rem;color:var(--smoke);max-width:380px;line-height:1.6;animation:fadeUp .6s .55s ease both;opacity:0; }
+    .quote-strip {
+      margin-top:.5rem;padding:.9rem 1.4rem;
+      border-left:3px solid var(--ember);background:rgba(255,255,255,.04);border-radius:0 8px 8px 0;
+      text-align:left;max-width:420px;animation:fadeUp .6s .7s ease both;opacity:0;
+    }
+    .quote-strip p { font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--parch); }
+    .quote-strip span { font-size:.72rem;color:var(--smoke);display:block;margin-top:.3rem; }
+
+    .cards-section { padding:0 2rem 5rem;display:flex;justify-content:center;animation:fadeUp .7s .8s ease both;opacity:0; }
+    .cards-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,340px));gap:1.5rem;max-width:760px;width:100%; }
+
+    .card {
+      position:relative;overflow:hidden;
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2.2rem;
+      transition:transform .35s cubic-bezier(.23,1,.32,1),border-color .3s,background .3s;
+    }
+    .card::before {
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(212,82,31,.12) 0%,transparent 60%);
+      opacity:0;transition:opacity .35s;
+    }
+    .card:hover { transform:translateY(-8px);border-color:rgba(212,82,31,.4);background:rgba(255,255,255,.08); }
+    .card:hover::before { opacity:1; }
+    .card-icon { width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:1.25rem; }
+    .card-icon.a { background:rgba(212,82,31,.18); }
+    .card-icon.b { background:rgba(45,90,61,.25); }
+    .card-title { font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;margin-bottom:.5rem; }
+    .card-desc { font-size:.85rem;color:var(--smoke);line-height:1.55;margin-bottom:1.6rem; }
+    .card-link {
+      display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;
+      font-size:.88rem;font-weight:600;color:var(--white);background:var(--ember);
+      padding:.7rem 1.3rem;border-radius:10px;
+      transition:background .2s,transform .2s,box-shadow .2s;
+      position:relative;overflow:hidden;
+    }
+    .card-link:hover { background:var(--ember2);box-shadow:0 6px 24px rgba(212,82,31,.4); }
+    .card-link:active { transform:scale(.97); }
+    .arrow { transition:transform .2s; }
+    .card-link:hover .arrow { transform:translateX(4px); }
+
+    footer { text-align:center;padding:1.2rem;font-size:.72rem;color:rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.06); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:600px) {
+      nav{padding:1rem 1.2rem} .hero{padding:3rem 1.2rem 2rem} .cards-section{padding:0 1.2rem 3rem} .cards-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation:none!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+<div class="bg-canvas">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+</div>
+<div class="page">
+  <nav>
+    <div class="nav-brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <path d="M9 10c0-1.1.9-2 2-2h2v8H9V10z" fill="white"/>
+          <path d="M14 8h2c1.1 0 2 .9 2 2v6h-4V8z" fill="white" opacity=".7"/>
+          <path d="M8 16h16v2a8 8 0 01-16 0v-2z" fill="white"/>
+        </svg>
+      </div>
+      <span class="brand-name">Crav<em>io</em></span>
+    </div>
+    <span class="nav-pill">Admin Panel</span>
+  </nav>
+  <main>
+    <section class="hero">
+      <p class="hero-eyebrow">Control Center</p>
+      <h1 class="hero-title">Manage your<br><span class="accent">restaurant empire</span></h1>
+      <p class="hero-sub">Everything you need to curate, grow, and maintain the Cravio dining network.</p>
+      <div class="quote-strip">
+        <p>"The secret ingredient is always love — but good management helps too."</p>
+        <span>— Cravio Kitchen Wisdom</span>
+      </div>
+    </section>
+    <section class="cards-section">
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon a">🍽️</div>
+          <h2 class="card-title">Add Restaurant</h2>
+          <p class="card-desc">Bring a new restaurant into the Cravio family. Set the name, cuisine, rating, and cover image.</p>
+          <a href="/open_add_restaurant/" class="card-link">Add Restaurant <span class="arrow">→</span></a>
+        </div>
+        <div class="card">
+          <div class="card-icon b">📋</div>
+          <h2 class="card-title">Show Restaurants</h2>
+          <p class="card-desc">Browse all listed restaurants. View details, update information, or remove listings.</p>
+          <a href="/open_show_restaurant/" class="card-link">Show Restaurants <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2025 Cravio · All rights reserved</footer>
+</div>
+</body>
+</html>
